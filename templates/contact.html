@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & FAQ - Smart Study Gap Analyzer{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 60px 0;">
+    <div class="container-lg">
+        <h1 class="display-3 fw-bold mb-3">Contact & FAQ</h1>
+        <p class="lead">Get answers to your questions</p>
+    </div>
+</section>
+
+<div class="container-lg py-5">
+    <div class="row g-5">
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Get In Touch</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-bold">Name</label>
+                    <input type="text" class="form-control form-control-lg" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="subject" class="form-label fw-bold">Subject</label>
+                    <input type="text" class="form-control form-control-lg" id="subject" name="subject" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label fw-bold">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+            </form>
+        </div>
+
+        <!-- Contact Info & FAQ -->
+        <div class="col-lg-6">
+            <!-- Contact Info -->
+            <div class="mb-5">
+                <h2 class="fw-bold mb-4">Contact Information</h2>
+                <div class="contact-info-item mb-4">
+                    <h5 class="fw-bold"><i class="fas fa-envelope text-primary me-2"></i>Email</h5>
+                    <p class="text-muted">
+                        <a href="mailto:support@studygap.com" class="text-decoration-none">support@studygap.com</a>
+                    </p>
+                </div>
+                <div class="contact-info-item mb-4">
+                    <h5 class="fw-bold"><i class="fas fa-phone text-success me-2"></i>Phone</h5>
+                    <p class="text-muted">+1 (800) 123-4567</p>
+                </div>
+                <div class="contact-info-item mb-4">
+                    <h5 class="fw-bold"><i class="fas fa-map-marker-alt text-danger me-2"></i>Address</h5>
+                    <p class="text-muted">
+                        123 Education Lane<br>
+                        Tech City, TC 12345<br>
+                        United States
+                    </p>
+                </div>
+                <div class="contact-info-item">
+                    <h5 class="fw-bold"><i class="fas fa-clock text-warning me-2"></i>Hours</h5>
+                    <p class="text-muted">
+                        Monday - Friday: 9:00 AM - 6:00 PM<br>
+                        Saturday: 10:00 AM - 4:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick FAQ -->
+            <div>
+                <h2 class="fw-bold mb-4">Quick FAQ</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full FAQ Section -->
+    <div class="mt-5 pt-5 border-top">
+        <h2 class="fw-bold mb-5 text-center">Frequently Asked Questions</h2>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="accordion" id="faqAccordion">
+                    <!-- FAQ 1 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Is StudyGap free to use?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! StudyGap is completely free to use. We believe every student should have access to intelligent study tools without any cost barriers. We may introduce premium features in the future, but basic analysis will always be free.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>How accurate is the gap analysis?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Our analysis is based on your self-assessment and proven educational frameworks. The accuracy depends on how honestly you rate your knowledge. Be truthful when assessing your understanding for the most accurate results.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Can I download my study plan as PDF?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Absolutely! After analysis, you'll see a "Download PDF" button on your dashboard. This gives you a professional, printable version of your personalized study plan that you can carry anywhere.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Is my data safe and private?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! Your data is completely secure and private. We use industry-standard encryption and never share your information with third parties. You have full control over your data.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>What subjects are covered?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                We currently cover 15+ departments including CSE, ECE, MECH, and more with 100+ subjects across multiple semesters. We're continuously adding more subjects based on user requests.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>How long does the analysis take?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Analysis is instant! Once you submit your knowledge assessment, you'll get your complete report within seconds. This includes detailed charts, recommendations, and your personalized study plan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 7 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Can I use StudyGap on mobile devices?
+                            </button>
+                        </h2>
+                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! StudyGap is fully responsive and works seamlessly on desktop, tablet, and mobile devices. You can analyze and access your study plans on the go.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 8 -->
+                    <div class="accordion-item border-0 shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Do you offer student support?
+                            </button>
+                        </h2>
+                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Absolutely! Our support team is available Monday-Friday from 9 AM to 6 PM. Email us at support@studygap.com or call us at +1 (800) 123-4567 for any questions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you for your message! We will get back to you soon.');
+    this.reset();
+});
+</script>
+{% endblock %}

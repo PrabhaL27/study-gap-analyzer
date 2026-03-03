@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works - Smart Study Gap Analyzer{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 60px 0;">
+    <div class="container-lg">
+        <h1 class="display-3 fw-bold mb-3">How It Works</h1>
+        <p class="lead">Simple steps to master your syllabus</p>
+    </div>
+</section>
+
+<div class="container-lg py-5">
+    <!-- Step 1 -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="step-illustration bg-primary rounded-3 p-5 text-white text-center" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                <div>
+                    <i class="fas fa-graduation-cap" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                    <h3>Step 1</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 ps-lg-5">
+            <h2 class="fw-bold mb-3">Select Your Profile</h2>
+            <p class="lead text-muted mb-3">Start by choosing your academic details:</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item border-0"><strong>Department:</strong> Select from CSE, ECE, MECH and more</li>
+                <li class="list-group-item border-0"><strong>Semester:</strong> Choose your current semester (1-8)</li>
+                <li class="list-group-item border-0"><strong>Subject:</strong> Pick the subject you want to analyze</li>
+            </ul>
+            <p class="text-muted mt-4">This helps us load the correct syllabus topics for accurate analysis.</p>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-5 ps-lg-5 order-lg-2 mb-4 mb-lg-0">
+            <div class="step-illustration bg-success rounded-3 p-5 text-white text-center" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                <div>
+                    <i class="fas fa-list-check" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                    <h3>Step 2</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h2 class="fw-bold mb-3">Assess Your Knowledge</h2>
+            <p class="lead text-muted mb-3">Rate your understanding for each topic:</p>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="assessment-badge bg-success">
+                        <i class="fas fa-check-circle"></i> Fully Known
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="assessment-badge" style="background: #ffc107;">
+                        <i class="fas fa-pause-circle"></i> Partially Known
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="assessment-badge bg-danger">
+                        <i class="fas fa-times-circle"></i> Not Known
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <p class="text-muted small">Be honest for accurate analysis!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="step-illustration bg-warning rounded-3 p-5 text-white text-center" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                <div>
+                    <i class="fas fa-chart-line" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                    <h3>Step 3</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 ps-lg-5">
+            <h2 class="fw-bold mb-3">Get Detailed Analysis</h2>
+            <p class="lead text-muted mb-3">Receive comprehensive insights about your preparation:</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item border-0"><i class="fas fa-arrow-right text-warning me-2"></i><strong>Preparedness Score:</strong> Your overall readiness percentage</li>
+                <li class="list-group-item border-0"><i class="fas fa-arrow-right text-warning me-2"></i><strong>Topic Classification:</strong> Strong, Medium, and Weak areas</li>
+                <li class="list-group-item border-0"><i class="fas fa-arrow-right text-warning me-2"></i><strong>Risk Assessment:</strong> High, Moderate, or Exam Ready</li>
+                <li class="list-group-item border-0"><i class="fas fa-arrow-right text-warning me-2"></i><strong>Visual Reports:</strong> Charts and heatmaps</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="row align-items-center">
+        <div class="col-lg-5 ps-lg-5 order-lg-2 mb-4 mb-lg-0">
+            <div class="step-illustration bg-danger rounded-3 p-5 text-white text-center" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                <div>
+                    <i class="fas fa-book-open" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                    <h3>Step 4</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 order-lg-1">
+            <h2 class="fw-bold mb-3">Follow Your Study Plan</h2>
+            <p class="lead text-muted mb-3">Execute your personalized study schedule:</p>
+            <table class="table table-borderless">
+                <tr>
+                    <td class="fw-bold">Weak Topics</td>
+                    <td class="text-muted">3 hours each</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Medium Topics</td>
+                    <td class="text-muted">1.5 hours each</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Daily Limit</td>
+                    <td class="text-muted">Max 5 hours</td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Download</td>
+                    <td class="text-muted">PDF for offline access</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="row mt-5">
+        <div class="col-lg-12">
+            <div class="alert alert-info border-0 rounded-3 p-4" style="background: linear-gradient(135deg, #e0f7ff 0%, #e0f7ff 100%);">
+                <h5 class="mb-3"><i class="fas fa-bulb text-warning me-2"></i>Pro Tips for Best Results</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i><strong>Be Honest:</strong> Accurate self-assessment leads to better plans</li>
+                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i><strong>Review Topics:</strong> Before rating, review each topic briefly</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i><strong>Follow Plan:</strong> Stick to your personalized schedule</li>
+                            <li class="mb-2"><i class="fas fa-star text-warning me-2"></i><strong>Retake Test:</strong> Analyze again after revision to track progress</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

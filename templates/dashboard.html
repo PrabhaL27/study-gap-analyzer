@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Smart Study Gap Analyzer{% endblock %}
+
+{% block content %}
+<div class="container-lg py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active">Analysis Results</li>
+        </ol>
+    </nav>
+
+    <!-- Risk Level Alert -->
+    <div class="alert alert-{{ risk_level.color }} alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle"></i> {{ risk_level.message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Student Info & Quick Stats -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-user-graduate"></i> Student Information
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Department:</strong> {{ student.department }}</p>
+                            <p><strong>Semester:</strong> {{ student.semester }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Subject:</strong> {{ student.subject }}</p>
+                            <p><strong>Analysis Date:</strong> {{ student.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm bg-primary text-white">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Preparedness</h6>
+                    <h1 class="mb-0">{{ analysis.percentage }}%</h1>
+                    <small>{{ analysis.total_score }}/{{ analysis.max_score }} Topics Mastered</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-bar"></i> Topic-wise Preparedness
+                    </h5>
+                    <canvas id="topicChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-chart-pie"></i> Overall Readiness Distribution
+                    </h5>
+                    <canvas id="readinessChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strong Topics -->
+    {% if analysis.strong_topics %}
+    <div class="card border-0 shadow-sm mb-4 border-left-success">
+        <div class="card-body">
+            <h5 class="card-title text-success">
+                <i class="fas fa-star"></i> Strong Topics
+            </h5>
+            <div class="row">
+                {% for topic in analysis.strong_topics %}
+                <div class="col-md-6 mb-2">
+                    <span class="badge bg-success">{{ topic.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Medium Topics -->
+    {% if analysis.medium_topics %}
+    <div class="card border-0 shadow-sm mb-4 border-left-warning">
+        <div class="card-body">
+            <h5 class="card-title text-warning">
+                <i class="fas fa-exclamation-triangle"></i> Topics to Revise
+            </h5>
+            <div class="row">
+                {% for topic in analysis.medium_topics %}
+                <div class="col-md-6 mb-2">
+                    <span class="badge bg-warning text-dark">{{ topic.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Weak Topics -->
+    {% if analysis.weak_topics %}
+    <div class="card border-0 shadow-sm mb-5 border-left-danger">
+        <div class="card-body">
+            <h5 class="card-title text-danger">
+                <i class="fas fa-fire"></i> Weak Topics (Priority)
+            </h5>
+            <div class="row">
+                {% for topic in analysis.weak_topics %}
+                <div class="col-md-6 mb-2">
+                    <span class="badge bg-danger">{{ topic.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Topics Heatmap Table -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body">
+            <h5 class="card-title">
+                <i class="fas fa-th"></i> Summary Table
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Topic</th>
+                            <th>Knowledge Level</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for topic in analysis.all_topics %}
+                        <tr>
+                            <td>{{ topic.name }}</td>
+                            <td>{{ topic.level }}</td>
+                            <td>{{ topic.score }}/2</td>
+                            <td>
+                                {% if topic.level == 'Fully Known' %}
+                                <span class="badge bg-success">Strong</span>
+                                {% elif topic.level == 'Partially Known' %}
+                                <span class="badge bg-warning text-dark">Medium</span>
+                                {% else %}
+                                <span class="badge bg-danger">Weak</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Plan -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-calendar-alt"></i> Personalized Study Plan
+            </h5>
+        </div>
+        <div class="card-body">
+            {% for day_plan in study_plan %}
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="mb-0">
+                        <i class="fas fa-calendar-day"></i> Day {{ day_plan.day }}
+                    </h6>
+                    <span class="badge bg-primary">{{ day_plan.total_hours }} hours</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Topic</th>
+                                <th>Priority</th>
+                                <th>Duration</th>
+                                <th>Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for task in day_plan.tasks %}
+                            <tr>
+                                <td>{{ task.topic }}</td>
+                                <td>
+                                    {% if task.priority == 'High' %}
+                                    <span class="badge bg-danger">{{ task.priority }}</span>
+                                    {% else %}
+                                    <span class="badge bg-warning text-dark">{{ task.priority }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ task.hours }} hrs</td>
+                                <td>{{ task.level }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if not loop.last %}
+                <hr>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <a href="/download-pdf/{{ student.id }}" class="btn btn-primary btn-lg w-100">
+                <i class="fas fa-file-pdf"></i> Download Study Plan (PDF)
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="/" class="btn btn-secondary btn-lg w-100">
+                <i class="fas fa-plus"></i> Analyze Another Subject
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chartData = {{ chart_data | tojson }};
+    const analysis = {{ analysis | tojson }};
+
+    // Topic Bar Chart
+    const topicCtx = document.getElementById('topicChart').getContext('2d');
+    new Chart(topicCtx, {
+        type: 'bar',
+        data: {
+            labels: chartData.labels,
+            datasets: [{
+                label: 'Knowledge Score',
+                data: chartData.scores,
+                backgroundColor: chartData.scores.map(score => {
+                    if (score === 2) return '#28a745';
+                    if (score === 1) return '#ffc107';
+                    return '#dc3545';
+                }),
+                borderColor: '#333',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { 
+                    max: 2,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+
+    // Readiness Pie Chart
+    const readinessCtx = document.getElementById('readinessChart').getContext('2d');
+    const strongCount = analysis.strong_topics.length;
+    const mediumCount = analysis.medium_topics.length;
+    const weakCount = analysis.weak_topics.length;
+
+    new Chart(readinessCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Strong', 'Medium', 'Weak'],
+            datasets: [{
+                data: [strongCount, mediumCount, weakCount],
+                backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
