@@ -138,6 +138,9 @@ def analyze():
             analysis['medium_topics']
         )
         
+        # build quiz questions for client-side use
+        quiz_questions = GapAnalyzer.generate_quiz(analysis['all_topics'])
+        
         # Prepare chart data
         chart_data = GapAnalyzer.get_topic_data_for_chart(analysis['all_topics'])
         
@@ -145,7 +148,8 @@ def analyze():
             'student_id': student.id,
             'analysis': analysis,
             'study_plan': study_plan,
-            'chart_data': chart_data
+            'chart_data': chart_data,
+            'quiz_questions': quiz_questions
         })
     
     except Exception as e:
@@ -170,6 +174,9 @@ def dashboard(student_id):
         analysis['medium_topics']
     )
     
+    # quiz questions (for student self‑assessment)
+    quiz_questions = GapAnalyzer.generate_quiz(analysis['all_topics'])
+    
     chart_data = GapAnalyzer.get_topic_data_for_chart(analysis['all_topics'])
     
     return render_template(
@@ -178,6 +185,7 @@ def dashboard(student_id):
         analysis=analysis,
         study_plan=study_plan,
         chart_data=json.dumps(chart_data),
+        quiz_questions=quiz_questions,
         risk_level=analysis['risk_level']
     )
 

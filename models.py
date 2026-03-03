@@ -182,6 +182,30 @@ class GapAnalyzer:
             'scores': [t['score'] for t in all_topics]
         }
 
+    @staticmethod
+    def generate_quiz(all_topics, num_questions=5):
+        """Generate a small, varied quiz based on the list of topics."""
+        import random
+        if not all_topics:
+            return []
+
+        templates = [
+            "Briefly describe {}.",
+            "What are the main components of {}?",
+            "Explain the significance of {} in this subject.",
+            "How does {} relate to other topics?",
+            "List key formulas or principles associated with {}.",
+            "Why is {} important for exams?",
+            "Give an example where {} would be used."
+        ]
+
+        questions = []
+        sampled = random.sample(all_topics, min(num_questions, len(all_topics)))
+        for topic in sampled:
+            tmpl = random.choice(templates)
+            questions.append(tmpl.format(topic['name']))
+        return questions
+
 
 class SubjectLoader:
     """Load subject and syllabus data"""
@@ -190,102 +214,433 @@ class SubjectLoader:
         'CSE': {
             1: {
                 'Programming Fundamentals': [
-                    'Variables and Data Types',
-                    'Control Structures',
-                    'Functions and Modular Programming',
-                    'Arrays and Strings',
-                    'Debugging Techniques'
+                    'Variables and Data Types', 'Control Structures', 'Functions and Modular Programming',
+                    'Arrays and Strings', 'Debugging Techniques', 'File Handling', 'Object-Oriented Basics'
                 ],
                 'Mathematics I': [
-                    'Differential Calculus',
-                    'Integral Calculus',
-                    'Linear Algebra Basics',
-                    'Vector Spaces',
-                    'Applications of Calculus'
+                    'Differential Calculus', 'Integral Calculus', 'Linear Algebra Basics', 'Vector Spaces',
+                    'Applications of Calculus', 'Series and Sequences', 'Limits and Continuity'
+                ],
+                'Digital Logic': [
+                    'Number Systems', 'Boolean Algebra', 'Logic Gates', 'Simplification Techniques',
+                    'Combinational Circuits', 'Sequential Circuits', 'Minimization'
                 ]
             },
             2: {
                 'Data Structures': [
-                    'Linked Lists',
-                    'Stacks and Queues',
-                    'Trees and Binary Search Trees',
-                    'Graph Representations',
-                    'Sorting and Searching Algorithms'
+                    'Linked Lists', 'Stacks and Queues', 'Trees and Binary Search Trees',
+                    'Graph Representations', 'Sorting and Searching Algorithms', 'Hashing', 'Heaps'
                 ],
-                'Digital Electronics': [
-                    'Boolean Algebra',
-                    'Logic Gates',
-                    'Combinational Circuits',
-                    'Sequential Circuits',
-                    'Flip-Flops'
+                'Discrete Mathematics': [
+                    'Set Theory', 'Logic and Propositions', 'Combinatorics', 'Graph Theory Basics',
+                    'Relations and Functions', 'Boolean Algebra', 'Counting Principles'
+                ],
+                'Computer Organization': [
+                    'CPU Architecture', 'Memory Hierarchy', 'I/O Systems', 'Instruction Sets',
+                    'Pipelining', 'Cache Design', 'Assembly Language'
+                ]
+            },
+            3: {
+                'Database Management': [
+                    'Database Concepts', 'Relational Model', 'SQL Basics', 'Query Processing',
+                    'Normalization', 'Transactions', 'Indexing'
+                ],
+                'Operating Systems': [
+                    'Process Management', 'Memory Management', 'File Systems', 'Synchronization',
+                    'Deadlock Handling', 'Scheduling Algorithms', 'Disk Management'
+                ],
+                'Computer Networks': [
+                    'OSI Model', 'TCP/IP', 'Routing and Switching', 'Network Protocols',
+                    'Wireless Networks', 'Network Devices', 'Network Security Basics'
+                ]
+            },
+            4: {
+                'Web Development': [
+                    'HTML and CSS', 'JavaScript Basics', 'Frontend Frameworks', 'Backend Development',
+                    'REST APIs', 'Web Security', 'Performance Optimization'
+                ],
+                'Software Engineering': [
+                    'SDLC Models', 'Requirements Analysis', 'Design Patterns', 'Testing Strategies',
+                    'Version Control', 'Project Management', 'Quality Assurance'
+                ],
+                'Mobile Computing': [
+                    'Android Development', 'iOS Development', 'Responsive Design',
+                    'App Deployment', 'Mobile Security', 'Cross-platform Tools', 'UX Principles'
+                ]
+            },
+            5: {
+                'Machine Learning': [
+                    'Supervised Learning', 'Unsupervised Learning', 'Neural Networks', 'Deep Learning',
+                    'Feature Engineering', 'Model Evaluation', 'Hyperparameter Tuning'
+                ],
+                'Artificial Intelligence': [
+                    'Search Algorithms', 'Expert Systems', 'Natural Language Processing', 'Computer Vision',
+                    'Knowledge Representation', 'Problem Solving', 'Game Theory'
+                ],
+                'Data Science Fundamentals': [
+                    'Data Wrangling', 'Exploratory Analysis', 'Visualization Techniques',
+                    'Statistical Methods', 'Big Data Tools', 'Ethics in Data'
+                ]
+            },
+            6: {
+                'Cloud Computing': [
+                    'Cloud Architecture', 'AWS Services', 'Azure Services', 'Virtualization',
+                    'Containerization', 'Microservices', 'Cloud Security'
+                ],
+                'Network Security': [
+                    'Cryptography', 'Network Protocols', 'Firewalls', 'Intrusion Detection',
+                    'Penetration Testing', 'Secure Coding', 'SSL/TLS'
+                ],
+                'Blockchain Basics': [
+                    'Distributed Ledger', 'Cryptoeconomics', 'Smart Contracts',
+                    'Ethereum', 'Consensus Algorithms', 'Use Cases', 'Security'
+                ]
+            },
+            7: {
+                'Emerging Technologies': [
+                    'IoT', 'AR/VR', 'Quantum Computing', 'Edge Computing',
+                    '5G Networks', 'Robotics', 'Ethical Hacking'
+                ],
+                'Entrepreneurship': [
+                    'Startup Ecosystem', 'Pitching', 'Business Models',
+                    'Funding Strategies', 'Lean Startup', 'Product-Market Fit', 'Growth Hacking'
                 ]
             }
         },
+
         'ECE': {
             1: {
                 'Circuit Analysis': [
-                    'Ohm\'s Law and Kirchhoff\'s Laws',
-                    'Node and Mesh Analysis',
-                    'Thevenin\'s and Norton\'s Theorems',
-                    'AC Circuit Analysis',
-                    'Power Factor and Resonance'
+                    'Ohm\'s Law and Kirchhoff\'s Laws', 'Node and Mesh Analysis', 'Thevenin\'s and Norton\'s Theorems',
+                    'AC Circuit Analysis', 'Power Factor and Resonance', 'Transient Analysis', 'Two-Port Networks'
                 ],
                 'Signals and Systems': [
-                    'Signal Classification',
-                    'System Properties',
-                    'Convolution',
-                    'Laplace Transform',
-                    'Fourier Series'
+                    'Signal Classification', 'System Properties', 'Convolution', 'Laplace Transform',
+                    'Fourier Series', 'Frequency Response', 'Stability Analysis'
                 ]
             },
             2: {
                 'Electromagnetics': [
-                    'Electrostatic Fields',
-                    'Magnetic Fields',
-                    'Maxwell\'s Equations',
-                    'Wave Propagation',
-                    'Poynting Vector'
+                    'Electrostatic Fields', 'Magnetic Fields', 'Maxwell\'s Equations', 'Wave Propagation',
+                    'Poynting Vector', 'Antenna Theory', 'Transmission Lines'
                 ],
                 'Analog Electronics': [
-                    'Diodes and Rectifiers',
-                    'BJT Amplifiers',
-                    'FET Amplifiers',
-                    'Frequency Response',
-                    'Feedback Amplifiers'
+                    'Diodes and Rectifiers', 'BJT Amplifiers', 'FET Amplifiers', 'Frequency Response',
+                    'Feedback Amplifiers', 'Oscillators', 'Power Amplifiers'
+                ]
+            },
+            3: {
+                'Digital Electronics': [
+                    'Boolean Algebra', 'Logic Gates', 'Combinational Circuits', 'Sequential Circuits',
+                    'Flip-Flops', 'Counters', 'Multiplexers and Decoders'
+                ],
+                'Microprocessors': [
+                    '8085 Architecture', 'Assembly Language', 'Instruction Set', 'Memory Addressing',
+                    'Interrupts', 'I/O Operations', 'Interfacing'
+                ]
+            },
+            4: {
+                'Communication Systems': [
+                    'AM Modulation', 'FM Modulation', 'Digital Modulation', 'Channel Capacity',
+                    'Noise Analysis', 'Source Coding', 'Error Correction'
+                ],
+                'Control Systems': [
+                    'Time Domain Analysis', 'Frequency Domain Analysis', 'Stability', 'Compensators',
+                    'State Space Methods', 'Digital Control', 'Feedback Systems'
+                ]
+            },
+            5: {
+                'Power Systems': [
+                    'Power Generation', 'Transmission and Distribution', 'Load Flow', 'Fault Analysis',
+                    'Protection Schemes', 'Stability Analysis', 'Power Electronics'
+                ],
+                'Signal Processing': [
+                    'DFT and FFT', 'Digital Filters', 'IIR Filters', 'FIR Filters',
+                    'Adaptive Filters', 'Multirate Processing', 'Wavelets'
+                ],
+                'VLSI Systems': [
+                    'CMOS Logic', 'Layout Techniques', 'Fabrication',
+                    'Testing Methodologies', 'Low-Power Design', 'On-Chip Interconnects', 'SoC'
+                ]
+            },
+            6: {
+                'Microwave Engineering': [
+                    'Waveguide Theory', 'Microwave Networks', 'S-Parameters',
+                    'Antenna Design', 'Radar Systems', 'RFICs', 'Microwave Measurements'
+                ],
+                'Optical Fiber Communication': [
+                    'Fiber Types', 'Signal Attenuation', 'Dispersion',
+                    'Optical Amplifiers', 'WDM Techniques', 'Photonic Devices', 'Fiber Sensors'
+                ],
+                'Embedded Systems': [
+                    'Microcontroller Architectures', 'RTOS Concepts', 'Firmware Development',
+                    'IoT Protocols', 'Hardware/Software Co-design', 'Low-Power Techniques', 'Sensor Integration'
+                ]
+            },
+            7: {
+                'Advanced Communication': [
+                    '5G/6G Technologies', 'Massive MIMO', 'Millimeter Waves',
+                    'Software Defined Radio', 'Cognitive Radio', 'Network Slicing', 'IoT Communication'
+                ],
+                'Robotics and Automation': [
+                    'Kinematics', 'Dynamics', 'Control Algorithms',
+                    'Sensors and Actuators', 'Path Planning', 'Machine Vision', 'Industrial Automation'
                 ]
             }
         },
+        'IT': {
+            1: {
+                'Fundamentals of IT': [
+                    'Introduction to Computers', 'Operating Systems Basics', 'File Management',
+                    'Software Installation', 'Basic Networking', 'Cyber Hygiene'
+                ],
+                'Mathematics for Computing': [
+                    'Discrete Mathematics', 'Logic', 'Sets and Relations',
+                    'Functions', 'Graphs', 'Probability Basics'
+                ]
+            },
+            2: {
+                'Web Technologies': [
+                    'HTML/CSS', 'JavaScript', 'Responsive Design',
+                    'Web Standards', 'Client-Server Model', 'APIs'
+                ],
+                'Database Principles': [
+                    'Relational Model', 'SQL Queries', 'Normalization',
+                    'ER Diagrams', 'Transactions', 'NoSQL Overview'
+                ]
+            },
+            3: {
+                'Object-Oriented Programming': [
+                    'Classes and Objects', 'Inheritance', 'Polymorphism',
+                    'Encapsulation', 'UML Basics', 'Design Patterns'
+                ],
+                'System Analysis and Design': [
+                    'Requirement Gathering', 'Use Cases', 'Data Flow Diagrams',
+                    'Prototyping', 'Feasibility Study', 'Documentation'
+                ]
+            },
+            4: {
+                'Networking Fundamentals': [
+                    'OSI Model', 'IP Addressing', 'Routing Protocols',
+                    'Switching', 'Wireless Networks', 'Network Security Basics'
+                ],
+                'Software Engineering': [
+                    'SDLC Models', 'Agile Methodologies', 'Testing',
+                    'Version Control', 'Project Management', 'Quality Assurance'
+                ]
+            },
+            5: {
+                'Mobile App Development': [
+                    'Android Basics', 'iOS Basics', 'Cross-platform',
+                    'UI/UX Principles', 'App Deployment', 'App Security'
+                ],
+                'Cloud Computing': [
+                    'Cloud Concepts', 'AWS Fundamentals', 'Azure Basics',
+                    'Virtualization', 'Containers', 'Serverless'
+                ]
+            },
+            6: {
+                'Cyber Security': [
+                    'Threat Analysis', 'Encryption', 'Network Security',
+                    'Ethical Hacking', 'Security Policies', 'Forensics'
+                ],
+                'Data Analytics': [
+                    'Data Mining', 'Visualization', 'Statistical Tools',
+                    'Big Data Overview', 'Machine Learning Intro'
+                ]
+            }
+        },
+
+
         'MECH': {
             1: {
                 'Engineering Mechanics': [
-                    'Free Body Diagrams',
-                    'Equilibrium Conditions',
-                    'Friction',
-                    'Centroid and Moment of Inertia',
-                    'Virtual Work'
+                    'Free Body Diagrams', 'Equilibrium Conditions', 'Friction', 'Centroid and Moment of Inertia',
+                    'Virtual Work', 'System of Forces', 'Kinematics', 'Kinetics'
                 ],
                 'Material Science': [
-                    'Crystal Structure',
-                    'Mechanical Properties',
-                    'Phase Diagrams',
-                    'Heat Treatment',
-                    'Failure and Fracture'
+                    'Crystal Structure', 'Mechanical Properties', 'Phase Diagrams', 'Heat Treatment',
+                    'Failure and Fracture', 'Metallurgy', 'Deformation Mechanisms'
                 ]
             },
             2: {
                 'Thermodynamics': [
-                    'First Law of Thermodynamics',
-                    'Second Law of Thermodynamics',
-                    'Entropy and Exergy',
-                    'Power Cycles',
-                    'Refrigeration Cycles'
+                    'First Law of Thermodynamics', 'Second Law of Thermodynamics', 'Entropy and Exergy',
+                    'Power Cycles', 'Refrigeration Cycles', 'Combined Cycles', 'Psychrometry'
                 ],
                 'Fluid Mechanics': [
-                    'Fluid Properties',
-                    'Pressure Distribution',
-                    'Fluid Kinematics',
-                    'Fluid Dynamics',
-                    'Boundary Layer'
+                    'Fluid Properties', 'Pressure Distribution', 'Fluid Kinematics', 'Fluid Dynamics',
+                    'Boundary Layer', 'Turbulence', 'Compressible Flow'
+                ]
+            },
+            3: {
+                'Heat Transfer': [
+                    'Conduction', 'Convection', 'Radiation', 'Heat Exchangers', 'Fin Analysis',
+                    'Transient Heat Conduction', 'Mass Transfer'
+                ],
+                'Manufacturing Processes': [
+                    'Casting', 'Welding', 'Machining', 'Forming', 'Assembly', 'Quality Control',
+                    'Production Planning'
+                ]
+            },
+            4: {
+                'Machine Design': [
+                    'Stress and Strain', 'Failure Theories', 'Fatigue Analysis', 'Springs',
+                    'Bearings', 'Gears', 'Belts and Chains'
+                ],
+                'Dynamics of Machines': [
+                    'Kinematics of Mechanisms', 'Dynamics of Rigid Bodies', 'Vibrations', 'Balancing',
+                    'Flywheels', 'Governors', 'Cams'
+                ]
+            },
+            5: {
+                'Mechanical Vibrations': [
+                    'Free Vibrations', 'Forced Vibrations', 'Damping Effects', 'Multi-DOF Systems',
+                    'Continuous Systems', 'Isolation', 'Measurement and Analysis'
+                ],
+                'Industrial Engineering': [
+                    'Work Study', 'Production Planning', 'Scheduling', 'Inventory Management',
+                    'Quality Management', 'Cost Analysis', 'Operations Research'
+                ]
+            }
+        },
+        'CIVIL': {
+            1: {
+                'Strength of Materials': [
+                    'Stress and Strain', 'Torsion', 'Shear and Bending Moment', 'Deflection of Beams',
+                    'Combined Stresses', 'Columns and Struts', 'Energy Methods'
+                ],
+                'Engineering Mechanics': [
+                    'Statics', 'Dynamics', 'Friction', 'Center of Gravity', 'Moment of Inertia',
+                    'Equilibrium', 'Virtual Work'
+                ]
+            },
+            2: {
+                'Structural Analysis': [
+                    'Determinate Structures', 'Indeterminate Structures', 'Method of Joints',
+                    'Method of Sections', 'Influence Lines', 'Matrix Methods', 'Finite Element Method'
+                ],
+                'Fluid Mechanics': [
+                    'Properties of Fluids', 'Fluid Statics', 'Fluid Kinematics', 'Energy Equation',
+                    'Momentum Equation', 'Pipe Flow', 'Open Channel Flow'
+                ]
+            },
+            3: {
+                'Concrete Technology': [
+                    'Cement', 'Aggregates', 'Mix Design', 'Fresh Concrete', 'Hardened Concrete',
+                    'Compressive Strength', 'Durability'
+                ],
+                'Geotechnical Engineering': [
+                    'Soil Mechanics', 'Foundations', 'Earth Pressure', 'Slope Stability',
+                    'Consolidation', 'Permeability', 'Bearing Capacity'
+                ]
+            },
+            4: {
+                'Transportation Engineering': [
+                    'Highway Design', 'Pavement Design', 'Traffic Engineering', 'Railroad Engineering',
+                    'Airport Engineering', 'Bridge Engineering', 'Mass Transit'
+                ],
+                'Water Resources Engineering': [
+                    'Hydrology', 'Dam Design', 'Irrigation', 'Hydropower', 'Flood Control',
+                    'Water Supply', 'Wastewater Management'
+                ]
+            }
+        },
+        'ELECTRICAL': {
+            1: {
+                'Electrical Circuits': [
+                    'Basic Circuit Elements', 'Network Theorems', 'AC Circuits', 'Transient Analysis',
+                    'Three-Phase Circuits', 'Power Analysis', 'Complex Networks'
+                ],
+                'Electrical Machines': [
+                    'DC Machines', 'Transformers', 'Induction Motors', 'Synchronous Machines',
+                    'Single-Phase Motors', 'Motor Starters', 'Protection Devices'
+                ]
+            },
+            2: {
+                'Power Systems': [
+                    'Generation', 'Transmission', 'Distribution', 'Load Flow', 'Fault Analysis',
+                    'Stability', 'System Protection', 'Economics'
+                ],
+                'Power Electronics': [
+                    'Semiconductors', 'Rectifiers', 'Inverters', 'Choppers', 'Cycloconverters',
+                    'Voltage Regulators', 'AC Drives', 'DC Drives'
+                ]
+            },
+            3: {
+                'Control Systems': [
+                    'System Models', 'Time Domain Analysis', 'Stability Analysis', 'Root Locus',
+                    'Frequency Domain', 'Compensators', 'State Space', 'Digital Control'
+                ],
+                'Electrical Installation': [
+                    'Wiring', 'Earthing', 'Lighting', 'Power Distribution', 'Switchgear',
+                    'Safety Equipment', 'Testing and Commissioning'
+                ]
+            }
+        },
+        'BIOMEDICAL': {
+            1: {
+                'Biomedical Signals': [
+                    'ECG', 'EEG', 'EMG', 'Signal Processing', 'Filtering', 'Feature Extraction',
+                    'Classification', 'Artifact Removal'
+                ],
+                'Medical Imaging': [
+                    'X-ray', 'CT Scan', 'MRI', 'Ultrasound', 'PET', 'Image Reconstruction',
+                    'Image Enhancement', 'Image Analysis'
+                ]
+            },
+            2: {
+                'Biomechanics': [
+                    'Human Anatomy', 'Skeletal System', 'Muscular Systems', 'Joint Mechanics',
+                    'Gait Analysis', 'Movement Analysis', 'Injury Mechanics'
+                ],
+                'Biomedical Instrumentation': [
+                    'Sensors', 'Amplifiers', 'Transducers', 'Recording Devices', 'Telemetry',
+                    'Patient Monitoring', 'Calibration'
+                ]
+            }
+        },
+        'PRODUCTION': {
+            1: {
+                'Manufacturing Processes': [
+                    'Casting', 'Forming', 'Machining', 'Welding', 'Assembly', 'Finishing',
+                    'Quality Control', 'Cost Analysis'
+                ],
+                'Production Management': [
+                    'Planning', 'Scheduling', 'Inventory Control', 'Process Design',
+                    'Layout Design', 'Material Handling', 'Optimization'
+                ]
+            },
+            2: {
+                'Industrial Engineering': [
+                    'Work Study', 'Ergonomics', 'Quality Management', 'Maintenance Engineering',
+                    'Supply Chain', 'Logistics', 'Lean Manufacturing', 'Six Sigma'
+                ],
+                'Operations Research': [
+                    'Linear Programming', 'Networks', 'Queuing Theory', 'Simulation',
+                    'Decision Analysis', 'Integer Programming', 'Dynamic Programming'
+                ]
+            }
+        },
+        'CHEMICAL': {
+            1: {
+                'Chemical Engineering': [
+                    'Unit Operations', 'Fluid Flow', 'Heat Transfer', 'Mass Transfer',
+                    'Chemical Reactions', 'Thermodynamics', 'Reactor Design'
+                ],
+                'Process Engineering': [
+                    'Process Flows', 'Material Balances', 'Energy Balances', 'Separation Processes',
+                    'Equipment Design', 'Control Systems', 'Optimization'
+                ]
+            },
+            2: {
+                'Chemical Technology': [
+                    'Petroleum Refining', 'Petrochemicals', 'Polymers', 'Fertilizers',
+                    'Water Treatment', 'Environmental Chemistry', 'Safety'
+                ],
+                'Plant Engineering': [
+                    'Piping Design', 'Pressure Vessels', 'Pumps', 'Compressors', 'Turbines',
+                    'Heat Exchangers', 'Reactors'
                 ]
             }
         }
